@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de CURP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+        }
+        h1 {
+            color: black
+        }
+        input, select, button {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        #resultado {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fafdff;
+            border: 1px solid #000000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generador de CURP</h1>
+    
+    <div>
+        <label>Nombre(s):</label><br>
+        <input type="text" id="nombre">
+    </div>
+    
+    <div>
+        <label>Apellido Paterno:</label><br>
+        <input type="text" id="apellidoPaterno">
+    </div>
+    
+    <div>
+        <label>Apellido Materno:</label><br>
+        <input type="text" id="apellidoMaterno">
+    </div>
+    
+    <div>
+        <label>Fecha de Nacimiento:</label><br>
+        <input type="date" id="fechaNacimiento">
+    </div>
+    
+    <div>
+        <label>Sexo:</label><br>
+        <select id="sexo">
+            <option value="H">Hombre</option>
+            <option value="M">Mujer</option>
+        </select>
+    </div>
+    
+    <div>
+        <label>Estado de Nacimiento:</label><br>
+        <select id="estado">
+            <option value="DF">Ciudad de México</option>
+            <option value="NL">Nuevo León</option>
+            <option value="TS">Tamaulipas</option>
+            <option value="JC">Jalisco</option>
+            <option value="BC">Baja California</option>
+            <option value="OT">Otro</option>
+        </select>
+    </div>
+    
+    <button onclick="generarCURP()">Generar CURP</button>
+    
+    <div id="resultado">
+        <p>Tu CURP generada es: <span id="curpGenerada"></span></p>
+    </div>
+
+    <script>
+        function generarCURP() {
+
+            var nombre = document.getElementById('nombre').value.toUpperCase();
+            var apellidoPaterno = document.getElementById('apellidoPaterno').value.toUpperCase();
+            var apellidoMaterno = document.getElementById('apellidoMaterno').value.toUpperCase();
+            var fecha = document.getElementById('fechaNacimiento').value;
+            var sexo = document.getElementById('sexo').value;
+            var estado = document.getElementById('estado').value;
+            
+            if (!nombre || !apellidoPaterno || !apellidoMaterno || !fecha) {
+                alert('Por favor, completa todos los campos.');
+                return;
+            }
+            
+            var anio = fecha.substring(2, 4);
+            var mes = fecha.substring(5, 7);
+            var dia = fecha.substring(8, 10);
+            
+  
+            var letra1 = apellidoPaterno.charAt(0);
+            var vocal = '';
+            for (var i = 1; i < apellidoPaterno.length; i++) {
+                var letra = apellidoPaterno.charAt(i);
+                if ('AEIOU'.includes(letra)) {
+                    vocal = letra;
+                    break;
+                }
+            }
+            
+
+            var letra3 = apellidoMaterno.charAt(0);
+            var letra4 = nombre.charAt(0);
+
+            var curp = letra1 + vocal + letra3 + letra4 + anio + mes + dia + sexo + estado;
+            
+
+            document.getElementById('curpGenerada').textContent = curp;
+        }
+    </script>
+</body>
+</html>
